@@ -6,7 +6,7 @@
  * The words are always the NWS's own; the card only leaves parts out (see "Full text").
  */
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CARD = "nws-alerts-card";
 
 const DEFAULTS = {
@@ -31,6 +31,7 @@ const ICONS = [
   [/heat/i, "mdi:weather-sunny-alert"],
   [/wind|gale/i, "mdi:weather-windy"],
   [/fog/i, "mdi:weather-fog"],
+  [/rip current|surf|beach|marine|small craft|coastal/i, "mdi:waves"],
   [/fire|red flag/i, "mdi:fire-alert"],
   [/air quality|smoke/i, "mdi:smog"],
 ];
@@ -181,6 +182,8 @@ ha-card { height: 100%; box-sizing: border-box; overflow: hidden; }
 .long { padding: 4px 4px; gap: 4px; }
 .long .tn { font-size: 13px; line-height: 15px; -webkit-line-clamp: 3; }
 .dlg:focus { outline: none; }
+.tile.h { padding: 4px 10px; }
+.tile.h.long .tn { -webkit-line-clamp: 2; }
 .ts { font-size: 12px; line-height: 16px; opacity: .75; }
 .back { position: fixed; inset: 0; background: rgba(0,0,0,.45); animation: fade .15s ease; }
 .dlg { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(680px, calc(100vw - 48px)); max-height: calc(100vh - 48px); overflow: auto;
@@ -357,7 +360,7 @@ class NwsAlertsCard extends Base {
     const name = !alerts ? "No alert data" : top ? top.Event : "No alerts";
     const n = alerts?.length > 1 ? `<span class="n">${alerts.length}</span>` : "";
     const sub = top ? this._timeText(top, now) : "";
-    return `<button class="tile ${level}${c.horizontal ? " h" : name.length > 22 ? " long" : ""}" aria-haspopup="dialog" title="${esc(c.title)}">
+    return `<button class="tile ${level}${c.horizontal ? " h" : ""}${name.length > 22 ? " long" : ""}" aria-haspopup="dialog" title="${esc(c.title)}">
       <span class="ti"><ha-icon icon="${icon}"></ha-icon>${n}</span>
       <span class="tx"><span class="tn">${esc(name)}</span>${sub ? `<span class="ts">${esc(sub)}</span>` : ""}</span>
     </button>`;

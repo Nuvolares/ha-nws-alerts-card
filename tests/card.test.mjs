@@ -33,6 +33,8 @@ test("levels and icons", () => {
   assert.deepEqual(["Tornado Warning", "Flash Flood Emergency", "Flood Watch", "Heat Advisory", "Special Weather Statement", "Hazardous Weather Outlook"].map(levelOf), ["warning", "warning", "watch", "advisory", "advisory", "other"]);
   assert.equal(iconOf("Tornado Watch"), "mdi:weather-tornado");
   assert.equal(iconOf("Flood Watch"), "mdi:home-flood");
+  assert.equal(iconOf("Coastal Flood Advisory"), "mdi:home-flood");
+  assert.equal(iconOf("Rip Current Statement"), "mdi:waves");
   assert.equal(iconOf("Civil Danger Warning"), "mdi:alert-octagon");
 });
 
