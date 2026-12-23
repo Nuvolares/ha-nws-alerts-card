@@ -1,0 +1,6 @@
+{
+  "name": "NWS Alerts Card",
+  "filename": "nws-alerts-card.js",
+  "homeassistant": "2025.1.0",
+  "render_readme": true
+}
